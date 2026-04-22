@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Chat Ejemplo SofiJohnInteligente - Tutor de POO</title>
+  <style>
+    body { font-family: Arial; background: #f0f2f5; padding: 20px; }
+    h1 { color: #333; }
+    #chat { background: #fff; border: 1px solid #ccc; padding: 15px; height: 300px; overflow-y: auto; margin-bottom: 10px; }
+    .mensaje { margin-bottom: 10px; }
+    .user { color: blue; font-weight: bold; }
+    .bot { color: green; font-weight: bold; }
+    input, button { padding: 10px; }
+    #userInput { width: 70%; }
+  </style>
+</head>
+<body>
+
+  <h1>🤖 Chat SofiJohnInteligente - Tutor de Programación Orientada a Objetos</h1>
+
+  <div id="chat"></div>
+
+  <input type="text" id="userInput" placeholder="Pregunta sobre POO..." />
+  <button onclick="responder()">Enviar</button>
+
+  <script>
+    const respuestas = [
+      {
+        keywords: ['clase', 'clases'],
+        respuesta: `Una clase es una plantilla para crear objetos. En JavaScript se declara con la palabra clave "class". Ejemplo:
+<pre>
+class Persona {
+  constructor(nombre) {
+    this.nombre = nombre;
+  }
+  saludar() {
+    console.log("Hola, soy " + this.nombre);
+  }
+}
+const p1 = new Persona("Ana");
+p1.saludar();
+</pre>`
+      },
+      {
+        keywords: ['objeto', 'objetos' ],
+        respuesta: `Un objeto es una instancia de una clase. Contiene propiedades y métodos definidos en la clase.`
+      },
+      {
+        keywords: ['herencia'],
+        respuesta: `La herencia permite que una clase hija herede propiedades y métodos de una clase padre.
+<pre>
+class Animal {
+  hablar() {
+    console.log("Hace un sonido");
+  }
+}
+
+class Perro extends Animal {
+  hablar() {
+    console.log("Ladra");
+  }
+}
+const miPerro = new Perro();
+miPerro.hablar(); // Ladra
+</pre>`
+      },
+      {
+        keywords: ['encapsulamiento'],
+        respuesta: `El encapsulamiento consiste en ocultar detalles internos de un objeto y exponer solo lo necesario. Se logra usando propiedades privadas y métodos públicos.`
+      },
+      {
+        keywords: ['polimorfismo'],
+        respuesta: `El polimorfismo permite usar una misma interfaz para diferentes formas de objetos. Por ejemplo, varias clases pueden implementar un método "dibujar()" de manera distinta.`
+      },
+      {
+        keywords: ['constructor'],
+        respuesta: `El constructor es un método especial que se ejecuta al crear una nueva instancia de una clase.`
+      }
+    ];
+
+    function responder() {
+      const input = document.getElementById('userInput');
+      const mensaje = input.value.trim();
+      if (!mensaje) return;
+
+      agregarAlChat("Usuario", mensaje);
+      input.value = '';
+
+      const respuesta = obtenerRespuesta(mensaje.toLowerCase());
+      agregarAlChat("Tutor POO", respuesta);
+    }
+
+    function obtenerRespuesta(mensaje) {
+      for (let r of respuestas) {
+        for (let k of r.keywords) {
+          if (mensaje.includes(k)) {
+            return r.respuesta;
+          }
+        }
+      }
+      return "No entendí tu pregunta. Intenta con palabras clave como clase, objeto, herencia, encapsulamiento, polimorfismo, etc.";
+    }
+
+    function agregarAlChat(rol, mensaje) {
+      const chat = document.getElementById('chat');
+      const mensajeDiv = document.createElement('div');
+      mensajeDiv.classList.add('mensaje');
+      mensajeDiv.innerHTML = `<span class="${rol === 'Usuario' ? 'user' : 'bot'}">${rol}:</span> ${mensaje}`;
+      chat.appendChild(mensajeDiv);
+      chat.scrollTop = chat.scrollHeight;
+    }
+  </script>
+
+</body>
+</html>
